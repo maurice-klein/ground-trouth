@@ -35,13 +35,13 @@ Eine neue oder geänderte Extraktionspipeline soll gegen einen festgelegten Doku
 1. Dokumente werden in Seitenbilder überführt und optional vorverarbeitet.
 2. Eine annotierende Person markiert Felder und Tabellenbereiche in Label Studio.
 3. Das Konvertierungsskript gruppiert Annotationen dokumentweise und normalisiert ausgewählte Werte.
-4. Die Pipeline-Ergebnisse werden mit dem Referenzbestand verglichen.
+4. Vor dem Vergleich bestätigt die auswertende Person den erwarteten Dokumentbestand, die eindeutige Zuordnung und das vereinbarte Feldformat. Abweichungen werden geklärt oder als begrenzte Stichprobe ausdrücklich ausgewiesen.
 5. Die Auswertung erzeugt eine maschinenlesbare Zusammenfassung und einen HTML-Bericht.
 6. Abweichungen werden nach OCR, Feldern und Tabellen getrennt bewertet; Verbesserungen an Pipeline oder Annotationen lösen einen neuen Lauf aus.
 
 ### Ergebnis
 
-Ein datierter Bericht mit aggregierten Qualitätsmetriken und Detailansichten pro Dokument oder Feld. Der zuletzt versionierte Bericht belegt einen historischen Lauf, aber keinen aktuellen automatisierten Qualitäts-Gate.
+Ein datierter Bericht mit Dokumentabdeckung, aggregierten Qualitätsmetriken und Detailansichten pro Dokument oder Feld. Die Dokumentabdeckung ist derzeit bei der Abnahme separat zu erfassen. Der zuletzt versionierte Bericht belegt einen historischen Lauf.
 
 ### Fehlerfälle
 

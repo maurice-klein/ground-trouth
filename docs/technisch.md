@@ -60,8 +60,25 @@ Die Wahrheit über einzelne Felder liegt im jeweiligen Ground-Truth-Dokument. De
 - **Auslöser:** manueller CLI-Aufruf von `src/eval/run_eval.py`
 - **Mechanismus:** Pandas, RapidFuzz/Levenshtein und python-dateutil
 - **Metriken:** normalisierte WER, Feld-Precision/Recall/F1 sowie strikter und diagnostischer Tabellenvergleich
-- **Fehlerweg:** fehlende Dokumente, Felder oder Tabellen werden in Teilmetriken sichtbar; feste Exit-Gates sind nicht dokumentiert
+- **Fehlerweg:** Die CLI berechnet Metriken für die Schnittmenge der normalisierten Ordnernamen. Nur eine leere Schnittmenge stoppt die Zuordnung mit Exitcode 2. Fehlende Tabellenpaare werden übersprungen. Eine fehlende oder ungültige `fields.json` in einem zugeordneten Ordner kann den Lauf abbrechen.
 - **Monitoring:** datierte Dateien, keine zentrale Überwachung oder CI
+
+#### Abnahme der IDP-Übergabe
+
+Der lesende Abgleich am 11.12.2026 verglich die versionierten Bestände von
+Ground Truth `b6d1c77` und IDP-Bachelor `eef2225`. Beide enthalten je zwölf
+Dokumentordner mit den jeweiligen Feldartefakten. Mit der implementierten
+Namensnormalisierung sind zehn Paare eindeutig zuordenbar. Vor einem
+Vollbestandsbericht die zwei fehlenden Zuordnungen klären und Sollzahl,
+zugeordnete Dokumente, Ausnahmen und Tabellenabdeckung im Review festhalten.
+
+Die Feldmetrik liest `fields.json` und vergleicht Werte auf oberster Ebene.
+Die IDP-Pipeline schreibt dort `provenance_v1` mit Wertobjekten und
+`schema_version`. Die kompatible flache Sicht liegt separat in
+`fields_flat.json`. Vor einer neuen Bewertung den flachen Eingabevertrag
+explizit herstellen oder den Evaluator auf das Provenance-Format umstellen.
+Der Abgleich prüfte Dateinamen und JSON-Strukturen. Neue Metriken wurden
+dabei nicht berechnet.
 
 ## Sicherheits- und Datenschutzgrenzen
 
